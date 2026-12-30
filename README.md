@@ -1,4 +1,4 @@
-# Análise Financeira · versão 1.0
+# Análise Financeira · versão 1.2
 
 Calculadora FII × CDB em português brasileiro. Aplicativo estático, sem login, sem dependências externas, servidor de processamento ou banco de dados. Os valores digitados ficam no armazenamento local do navegador, quando disponível; não são enviados a servidores nem sincronizados entre dispositivos.
 
@@ -22,7 +22,7 @@ A configuração inicial usa os dados da conversa: GARE11, cotação R$ 8,15, di
 5. No repositório, abra Settings → Pages.
 6. Em Build and deployment, selecione Source: Deploy from a branch. Escolha `main` e `/ (root)`. Clique em Save.
 7. Aguarde o GitHub concluir a implantação. Em Settings → Pages, use Visit site. O endereço normalmente será `https://SEU-USUARIO.github.io/analise-financeira/`.
-8. Abra o endereço pelo navegador de cada dispositivo. Confirme a mensagem “Pronto para uso offline” antes de desconectar.
+8. Abra o endereço pelo navegador de cada dispositivo. Após o primeiro acesso online, teste desconectando e recarregando o aplicativo.
 
 O repositório e o site serão públicos; não inclua dados pessoais, senhas nem chaves. O arquivo de exemplo contém apenas premissas da calculadora. O serviço gratuito está sujeito às condições do GitHub.
 
@@ -40,7 +40,7 @@ https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a
 
 - CDI anual: taxa efetiva anual, constante na simulação.
 - CDB bruto: (1 + ((1 + CDI)^(1/252) − 1) × percentual do CDI)^252 − 1, com percentuais escritos como decimais.
-- CDB líquido: retorno bruto × (1 − 17,5%), considerando o resgate em 365 dias.
+- CDB líquido: retorno bruto × (1 − alíquota selecionada). O padrão é 17,5% em 365 dias; as outras opções são apenas simulações com prazo anual fixo.
 - Dividendo anual: dividendo mensal × 12, ajustado pelo corte opcional.
 - DY anual projetado: dividendo anual / cotação.
 - DY anual exigido: retorno líquido do CDB + margem adicional (pontos percentuais).
@@ -59,3 +59,13 @@ A análise supõe dividendos isentos quando atendidas as condições legais, aus
 - `icons/`: ícones para instalação.
 
 Para acrescentar calculadoras, inclua seus componentes na navegação e funções no módulo de cálculo. Ao adicionar arquivos, atualize a lista ASSETS e aumente CACHE no service worker (ex.: v1.0.1). Para publicar atualizações, substitua os arquivos no mesmo repositório; o endereço permanece o mesmo.
+
+## Atualização 1.1
+
+No GitHub, envie os arquivos index.html, styles.css, app.js, finance.js, sw.js e README.md para a raiz do mesmo repositório e confirme o commit. As imagens e o manifesto permanecem iguais. Após a publicação, abra o endereço online e recarregue; se necessário, feche todas as janelas do aplicativo e abra novamente. As preferências existentes são mantidas, com IR padrão de 17,5% nas instalações anteriores.
+
+## Atualização 1.2
+
+Seletor de IR compacto, com prazo tributário abaixo (até 180 dias: 22,5%; 181–360 dias: 20%; 361–720 dias: 17,5%; acima de 720 dias: 15%). A projeção de rendimento continua anual; a faixa tributária não altera o período de cálculo. Fonte: https://normas.receita.fazenda.gov.br/sijut2consulta/link.action?idAto=67494 (IN RFB 1.585/2015, art. 46).
+
+Para atualizar a versão 1.1, substitua index.html, styles.css, app.js, sw.js e README.md no mesmo repositório. O pacote completo também pode ser enviado para substituir os arquivos existentes.
