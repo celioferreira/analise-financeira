@@ -9,9 +9,10 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<link rel="stylesheet" href="styles.css?v=1.2.0">
-<script defer src="finance.js?v=1.2.0"></script>
-<script defer src="app.js?v=1.2.0"></script>
+<link rel="stylesheet" href="styles.css?v=1.3.0">
+<script defer src="finance.js?v=1.3.0"></script>
+<script defer src="rates.js?v=1.3.0"></script>
+<script defer src="app.js?v=1.3.0"></script>
 </head>
 <body>
 <header class="masthead">
@@ -32,10 +33,29 @@
         <div class="fields">
           <div><label for="price">Cotação atual</label><div class="input-wrap"><span>R$</span><input id="price" name="price" inputmode="decimal" value="8,15" autocomplete="off"></div></div>
           <div><label for="dividend">Dividendo mensal</label><div class="input-wrap"><span>R$</span><input id="dividend" name="dividend" inputmode="decimal" value="0,083" autocomplete="off"></div></div>
-          <div><label for="cdi">CDI anual</label><div class="input-wrap"><input id="cdi" name="cdi" inputmode="decimal" value="13,65" autocomplete="off"><span>%</span></div></div>
-          <div><label for="cdb">CDB (% do CDI)</label><div class="input-wrap"><input id="cdb" name="cdb" inputmode="decimal" value="100" autocomplete="off"><span>%</span></div></div>
         </div>
-        <div class="margin-head"><label for="margin">Margem de segurança</label><div class="input-wrap margin-value"><input id="margin" name="margin" inputmode="decimal" value="1" autocomplete="off"><span>p.p.</span></div></div>
+        <div class="rates-section">
+          <div class="mode-switch" aria-label="Modo de taxas">
+            <button type="button" data-mode="atual" aria-pressed="true">Atual</button><button type="button" data-mode="simulacao" aria-pressed="false">Simulação</button>
+          </div>
+          <div id="current-rates">
+            <div class="rate-grid">
+              <div><div class="rate-label">CDI anual <button type="button" id="rate-info" class="info-btn" aria-label="Diferença entre CDI e Selic" aria-expanded="false">ⓘ</button></div><output id="actual-cdi">—</output><span class="rate-date" id="cdi-date"></span></div>
+              <div><div class="rate-label">Selic meta anual</div><output id="actual-selic">—</output><span class="rate-date" id="selic-date"></span></div>
+            </div>
+            <p class="hint" id="rate-explanation" hidden>O CDI é a referência do CDB. A meta Selic definida pelo Copom é uma taxa distinta, exibida apenas como contexto.</p>
+            <div class="rate-source-row"><div><a href="https://www3.bcb.gov.br/sgspub/" target="_blank" rel="noopener noreferrer">Fonte: Banco Central · SGS</a><span id="last-query"></span></div><button type="button" id="refresh-rates" class="refresh-btn" aria-label="Atualizar taxas" title="Atualizar taxas">↻</button></div>
+            <p id="rate-status" class="rate-status" role="status"></p>
+          </div>
+          <div id="simulation-rates" hidden>
+            <div class="mode-switch small-switch" aria-label="Base da simulação"><button type="button" data-base="cdi" aria-pressed="true">CDI</button><button type="button" data-base="selic" aria-pressed="false">Selic</button></div>
+            <div id="sim-cdi"><label for="cdi">CDI projetado</label><div class="input-wrap"><input id="cdi" name="cdi" inputmode="decimal" value="13,65" autocomplete="off"><span>%</span></div></div>
+            <div id="sim-selic" hidden><div class="fields"><div><label for="selic">Selic projetada</label><div class="input-wrap"><input id="selic" name="selic" inputmode="decimal" value="13,75"><span>%</span></div></div><div><label for="difference">Diferença estimada</label><div class="input-wrap"><input id="difference" name="difference" inputmode="decimal" value="0,10"><span>p.p.</span></div></div></div><div class="estimated-rate"><span>CDI estimado</span><strong id="estimated-cdi">—</strong></div></div>
+            <p class="hint">Valores simulados não alteram as taxas consultadas.</p>
+          </div>
+        </div>
+        <div class="cdb-field"><label for="cdb">CDB (% do CDI)</label><div class="input-wrap"><input id="cdb" name="cdb" inputmode="decimal" value="100" autocomplete="off"><span>%</span></div></div>
+        <div class="margin-head"><label for="margin">Margem de segurança</label><div class="input-wrap margin-value"><input id="margin" name="margin" inputmode="decimal" value="0" autocomplete="off"><span>p.p.</span></div></div>
         <div class="presets" aria-label="Margens predefinidas"><button type="button" data-margin="0">0 p.p.</button><button type="button" data-margin="1">1 p.p.</button><button type="button" data-margin="2">2 p.p.</button><button type="button" data-margin="3">3 p.p.</button><button type="button" data-margin="5">5 p.p.</button></div>
         <p class="hint">Retorno anual adicional exigido sobre o CDB líquido.</p>
         <details class="advanced"><summary>Simular redução dos dividendos</summary><label for="cut">Redução projetada</label><div class="input-wrap"><input id="cut" name="cut" inputmode="decimal" value="0"><span>%</span></div></details>
@@ -61,7 +81,7 @@
       <details class="rationale"><summary>Entenda o cálculo</summary><p>A comparação utiliza uma projeção anual com capitalização diária (252 dias úteis) e IR de <span id="ir-text">17,5%</span> sobre o lucro projetado. A alíquota indicada corresponde à faixa de prazo tributário exibida; a projeção continua anual e não calcula o retorno acumulado nesse prazo. A alíquota padrão de 17,5% corresponde ao resgate em 365 dias; as demais opções simulam a aplicação de outras alíquotas ao retorno anual. O DY mínimo é o retorno líquido do CDB mais a margem escolhida.</p><p id="equation">—</p><p>O preço-alvo é arredondado para baixo ao centavo, para respeitar a meta.</p></details>
     </section>
   </div>
-  <footer><p>Simulação com CDI e dividendos constantes, sem reinvestimento, cota estável e rendimentos do FII isentos quando aplicável. CDI inicial é uma premissa editável, não uma cotação ao vivo. A margem não garante proteção contra perdas.</p></footer>
+  <footer><p>Simulação com CDI e dividendos constantes, sem reinvestimento, cota estável e rendimentos do FII isentos quando aplicável. No modo Atual, as taxas são obtidas do SGS do Banco Central; no modo Simulação, são premissas editáveis. A margem não garante proteção contra perdas.</p></footer>
 </main>
 <dialog id="install-dialog"><h2>Instalar Análise Financeira</h2><p>Abra esta página pelo endereço HTTPS publicado. No Chrome ou Edge, use o menu do navegador e procure “Instalar aplicativo” ou “Adicionar à tela inicial”. No Safari do iPhone/iPad, use Compartilhar → Adicionar à Tela de Início.</p><p>Após o primeiro acesso online e o armazenamento dos arquivos pelo navegador, a calculadora poderá ser usada sem internet. Teste uma vez desconectando antes de precisar dela.</p><button id="close-dialog" type="button">Entendi</button></dialog>
 </body>

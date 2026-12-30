@@ -1,4 +1,4 @@
-# Análise Financeira · versão 1.2
+# Análise Financeira · versão 1.3
 
 Calculadora FII × CDB em português brasileiro. Aplicativo estático, sem login, sem dependências externas, servidor de processamento ou banco de dados. Os valores digitados ficam no armazenamento local do navegador, quando disponível; não são enviados a servidores nem sincronizados entre dispositivos.
 
@@ -69,3 +69,13 @@ No GitHub, envie os arquivos index.html, styles.css, app.js, finance.js, sw.js e
 Seletor de IR compacto, com prazo tributário abaixo (até 180 dias: 22,5%; 181–360 dias: 20%; 361–720 dias: 17,5%; acima de 720 dias: 15%). A projeção de rendimento continua anual; a faixa tributária não altera o período de cálculo. Fonte: https://normas.receita.fazenda.gov.br/sijut2consulta/link.action?idAto=67494 (IN RFB 1.585/2015, art. 46).
 
 Para atualizar a versão 1.1, substitua index.html, styles.css, app.js, sw.js e README.md no mesmo repositório. O pacote completo também pode ser enviado para substituir os arquivos existentes.
+
+## Atualização 1.3
+
+O modo Atual usa o CDI anualizado (SGS 4389) e a meta Selic definida pelo Copom (SGS 432). Ambas são exibidas com data de referência individual e data/hora da última consulta bem-sucedida (horário de Brasília). O CDI é usado diretamente no cálculo; a Selic é apenas informativa. A consulta HTTPS utiliza a API JSON do Banco Central, sem chave, filtrando os últimos 31 dias até a data atual no Brasil para evitar registros futuros. Fontes oficiais: https://www3.bcb.gov.br/sgspub/consultarvalores/consultarValoresSeries.do?method=consultarSeries&series=4389 e https://dadosabertos.bcb.gov.br/dataset/432-taxa-de-juros---meta-selic-definida-pelo-copom.
+
+A última consulta válida fica no localStorage. Se falhar ou ficar offline, o aplicativo mantém as últimas taxas válidas e sinaliza a condição. Se nunca houver consulta bem-sucedida, o modo Atual não calcula com dados fictícios; use Simulação para digitar taxas. O aviso após 24 horas indica idade da consulta, não necessariamente que a taxa de mercado mudou. A consulta é feita ao abrir online, ao reconectar e manualmente pelo botão de atualização.
+
+No modo Simulação, o usuário digita o CDI ou estima CDI = Selic − diferença escolhida, sem sobrescrever as taxas oficiais. A diferença inicial de 0,10 p.p. é ilustrativa, não regra. O primeiro acesso usa margem 0 p.p.; Restaurar retorna a zero. Preferências previamente salvas são mantidas.
+
+Para atualizar, envie **todos os arquivos extraídos** à raiz do mesmo repositório, inclusive o novo rates.js, e confirme o commit. O manifesto e os ícones não mudaram. O service worker foi atualizado para armazenar a versão 1.3.0. Depois da publicação abra online; se necessário feche/reabra e recarregue.
