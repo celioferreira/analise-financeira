@@ -1,0 +1,61 @@
+# Análise Financeira · versão 1.0
+
+Calculadora FII × CDB em português brasileiro. Aplicativo estático, sem login, sem dependências externas, servidor de processamento ou banco de dados. Os valores digitados ficam no armazenamento local do navegador, quando disponível; não são enviados a servidores nem sincronizados entre dispositivos.
+
+## 1. Experimente antes de publicar
+
+1. Extraia todos os arquivos ZIP em uma pasta.
+2. Abra o arquivo `index.html` no Chrome ou Edge. Os cálculos funcionam localmente. O modo PWA (instalação e cache offline) exige HTTPS ou localhost.
+3. Preencha cotação, dividendo mensal, CDI, percentual do CDI e margem adicional. O preço-alvo é atualizado imediatamente.
+4. Opcionalmente, abra “Simular redução dos dividendos” e ajuste o cenário.
+
+A configuração inicial usa os dados da conversa: GARE11, cotação R$ 8,15, dividendo R$ 0,083, CDI 13,65% (premissa manual, não dado ao vivo), CDB 100% e margem de 1 ponto percentual. Resultado: DY anual 12,22%, CDB líquido 11,26%, alvo máximo R$ 8,12. Com 3 p.p., alvo de R$ 6,98. Valores de exemplo devem ser atualizados conforme necessário.
+
+## 2. Como publicar gratuitamente no GitHub Pages
+
+**O aplicativo não foi publicado.** Faça os passos abaixo apenas quando desejar disponibilizá-lo publicamente.
+
+1. Entre em https://github.com e crie um repositório (botão + → New repository).
+2. Nome sugerido: `analise-financeira`. Escolha **Public** para usar GitHub Pages no plano gratuito. Você pode inicializar com README.
+3. Na aba Code, selecione Add file → Upload files. Envie o conteúdo extraído do ZIP, mantendo a pasta `icons` e seus dois arquivos. O `index.html` precisa ficar na raiz do repositório. Não envie o ZIP fechado nem uma pasta extra envolvendo todos os arquivos. Se o README já existir, substitua-o pelo deste projeto.
+4. Confirme o envio em Commit changes, na branch `main`.
+5. No repositório, abra Settings → Pages.
+6. Em Build and deployment, selecione Source: Deploy from a branch. Escolha `main` e `/ (root)`. Clique em Save.
+7. Aguarde o GitHub concluir a implantação. Em Settings → Pages, use Visit site. O endereço normalmente será `https://SEU-USUARIO.github.io/analise-financeira/`.
+8. Abra o endereço pelo navegador de cada dispositivo. Confirme a mensagem “Pronto para uso offline” antes de desconectar.
+
+O repositório e o site serão públicos; não inclua dados pessoais, senhas nem chaves. O arquivo de exemplo contém apenas premissas da calculadora. O serviço gratuito está sujeito às condições do GitHub.
+
+Documentação oficial:
+https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
+
+## 3. Instalar no PC, celular e tablet
+
+- **Windows (Chrome/Edge):** abra o endereço publicado. Utilize o botão “Instalar app” ou a opção de instalação no menu do navegador, quando oferecida.
+- **Samsung/Android (Chrome):** menu de três pontos → Instalar aplicativo ou Adicionar à tela inicial. O nome varia conforme a versão.
+- **iPhone/iPad:** no Safari, Compartilhar → Adicionar à Tela de Início.
+- As preferências são independentes em cada navegador/dispositivo. Limpar os dados do site pode apagar preferências e cache offline.
+
+## 4. Método de cálculo
+
+- CDI anual: taxa efetiva anual, constante na simulação.
+- CDB bruto: (1 + ((1 + CDI)^(1/252) − 1) × percentual do CDI)^252 − 1, com percentuais escritos como decimais.
+- CDB líquido: retorno bruto × (1 − 17,5%), considerando o resgate em 365 dias.
+- Dividendo anual: dividendo mensal × 12, ajustado pelo corte opcional.
+- DY anual projetado: dividendo anual / cotação.
+- DY anual exigido: retorno líquido do CDB + margem adicional (pontos percentuais).
+- Preço-alvo: dividendo anual / DY anual exigido, arredondado para baixo ao centavo.
+
+A análise supõe dividendos isentos quando atendidas as condições legais, ausência de reinvestimento, cota estável e taxas constantes. O preço-alvo é um filtro quantitativo de rendimentos, não uma recomendação de compra. Não constitui garantia de segurança. Uma queda da cota ou dos dividendos pode reduzir o retorno. O CDI deve ser atualizado manualmente.
+
+## 5. Estrutura para expandir
+
+- `index.html`: interface e navegação de calculadoras.
+- `styles.css`: estilos responsivos e componentes compartilhados.
+- `finance.js`: funções de cálculo independentes da interface.
+- `app.js`: interação, preferências locais e instalação.
+- `manifest.webmanifest`: identificação e configuração da PWA.
+- `sw.js`: cache de arquivos para modo offline.
+- `icons/`: ícones para instalação.
+
+Para acrescentar calculadoras, inclua seus componentes na navegação e funções no módulo de cálculo. Ao adicionar arquivos, atualize a lista ASSETS e aumente CACHE no service worker (ex.: v1.0.1). Para publicar atualizações, substitua os arquivos no mesmo repositório; o endereço permanece o mesmo.

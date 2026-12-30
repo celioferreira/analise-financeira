@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14392f">
+<meta name="description" content="Compare FIIs e CDBs e calcule um preço-alvo com margem de segurança.">
+<title>Análise Financeira</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+<script defer src="finance.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header class="masthead">
+  <div class="header-inner">
+    <div class="brand"><img src="icons/icon-192.png" width="44" height="44" alt=""><div><span class="brand-name">Análise Financeira</span></div></div>
+    <button id="install" class="install" type="button">Instalar app</button>
+  </div>
+</header>
+<main>
+  <nav aria-label="Calculadoras"><a class="tab" href="#fii-cdb" aria-current="page">FII × CDB</a></nav>
+  <section class="intro" id="fii-cdb"><div><h1>Qual o preço-alvo do FII?</h1></div><span class="period">12 meses · IR 17,5%</span></section>
+  <div class="layout">
+    <section class="panel inputs" aria-labelledby="input-title">
+      <div class="panel-head"><h2 id="input-title">Dados da análise</h2><button id="reset" type="button" class="text-button">Restaurar</button></div>
+      <form id="calculator" novalidate>
+        <label for="ticker">Fundo imobiliário</label>
+        <input id="ticker" name="ticker" maxlength="20" autocomplete="off" spellcheck="false" value="GARE11">
+        <div class="fields">
+          <div><label for="price">Cotação atual</label><div class="input-wrap"><span>R$</span><input id="price" name="price" inputmode="decimal" value="8,15" autocomplete="off"></div></div>
+          <div><label for="dividend">Dividendo mensal</label><div class="input-wrap"><span>R$</span><input id="dividend" name="dividend" inputmode="decimal" value="0,083" autocomplete="off"></div></div>
+          <div><label for="cdi">CDI anual</label><div class="input-wrap"><input id="cdi" name="cdi" inputmode="decimal" value="13,65" autocomplete="off"><span>%</span></div></div>
+          <div><label for="cdb">CDB (% do CDI)</label><div class="input-wrap"><input id="cdb" name="cdb" inputmode="decimal" value="100" autocomplete="off"><span>%</span></div></div>
+        </div>
+        <div class="margin-head"><label for="margin">Margem de segurança</label><div class="input-wrap margin-value"><input id="margin" name="margin" inputmode="decimal" value="1" autocomplete="off"><span>p.p.</span></div></div>
+        <div class="presets" aria-label="Margens predefinidas"><button type="button" data-margin="1">1 p.p.</button><button type="button" data-margin="2">2 p.p.</button><button type="button" data-margin="3">3 p.p.</button><button type="button" data-margin="5">5 p.p.</button></div>
+        <p class="hint">Retorno anual adicional exigido sobre o CDB líquido.</p>
+        <details class="advanced"><summary>Simular redução dos dividendos</summary><label for="cut">Redução projetada</label><div class="input-wrap"><input id="cut" name="cut" inputmode="decimal" value="0"><span>%</span></div></details>
+        <p id="error" class="error" role="alert" hidden></p>
+      </form>
+      <div class="local-note" id="storage-note">Preferências salvas neste dispositivo.</div>
+    </section>
+    <section class="panel results" aria-labelledby="result-title">
+      <div class="panel-head"><h2 id="result-title">Resultado</h2><span id="result-ticker" class="ticker">GARE11</span></div>
+      <div class="target" aria-live="polite"><p>Preço-alvo máximo</p><output id="target">—</output><div id="status" class="status">—</div><p id="distance" class="distance"> </p></div>
+      <dl class="metrics">
+        <div><dt>DY mensal projetado</dt><dd id="monthly">—</dd></div>
+        <div><dt>DY anual projetado</dt><dd id="annual">—</dd></div>
+        <div><dt>CDB líquido anual</dt><dd id="net">—</dd></div>
+        <div class="key"><dt>DY mínimo exigido</dt><dd id="required">—</dd></div>
+        <div><dt>Margem efetiva do FII</dt><dd id="effective">—</dd></div>
+      </dl>
+      <div class="comparison" aria-label="Comparação dos rendimentos projetados">
+        <div class="bar-label"><span>FII</span><span id="fii-bar-text">—</span></div><div class="track"><div id="fii-bar" class="bar fii"></div></div>
+        <div class="bar-label"><span>CDB</span><span id="cdb-bar-text">—</span></div><div class="track"><div id="cdb-bar" class="bar cdb"></div></div>
+      </div>
+      <details class="rationale"><summary>Entenda o cálculo</summary><p>O CDB considera capitalização diária (252 dias úteis) e IR de 17,5% sobre o lucro em 365 dias. O DY mínimo é o retorno líquido do CDB mais a margem escolhida.</p><p id="equation">—</p><p>O preço-alvo é arredondado para baixo ao centavo, para respeitar a meta.</p></details>
+    </section>
+  </div>
+  <footer><p>Simulação com CDI e dividendos constantes, sem reinvestimento, cota estável e rendimentos do FII isentos quando aplicável. CDI inicial é uma premissa editável, não uma cotação ao vivo. A margem não garante proteção contra perdas.</p><span id="offline-note">Modo offline disponível após a preparação do app.</span></footer>
+</main>
+<dialog id="install-dialog"><h2>Instalar Análise Financeira</h2><p>Abra esta página pelo endereço HTTPS publicado. No Chrome ou Edge, use o menu do navegador e procure “Instalar aplicativo” ou “Adicionar à tela inicial”. No Safari do iPhone/iPad, use Compartilhar → Adicionar à Tela de Início.</p><p>Após o primeiro acesso online e a confirmação de que o modo offline está pronto, a calculadora poderá ser usada sem internet.</p><button id="close-dialog" type="button">Entendi</button></dialog>
+</body>
+</html>
