@@ -1,4 +1,4 @@
-# Análise Financeira · versão 1.3
+# Análise Financeira · versão 1.4
 
 Calculadora FII × CDB em português brasileiro. Aplicativo estático, sem login, sem dependências externas, servidor de processamento ou banco de dados. Os valores digitados ficam no armazenamento local do navegador, quando disponível; não são enviados a servidores nem sincronizados entre dispositivos.
 
@@ -79,3 +79,21 @@ A última consulta válida fica no localStorage. Se falhar ou ficar offline, o a
 No modo Simulação, o usuário digita o CDI ou estima CDI = Selic − diferença escolhida, sem sobrescrever as taxas oficiais. A diferença inicial de 0,10 p.p. é ilustrativa, não regra. O primeiro acesso usa margem 0 p.p.; Restaurar retorna a zero. Preferências previamente salvas são mantidas.
 
 Para atualizar, envie **todos os arquivos extraídos** à raiz do mesmo repositório, inclusive o novo rates.js, e confirme o commit. O manifesto e os ícones não mudaram. O service worker foi atualizado para armazenar a versão 1.3.0. Depois da publicação abra online; se necessário feche/reabra e recarregue.
+
+## Atualização 1.4 — Compra e Carteira
+
+Escolha Compra para o preço-alvo pelo critério de rendimento ou Carteira para comparar a posição atual com a hipótese de vender e aplicar o capital líquido em CDB. Os campos adicionais são preço médio, quantidade, preço de venda e IR/custos estimados da operação (entrada manual, padrão zero). No modo Carteira o app mostra rendimentos anuais, ganho/prejuízo bruto na venda, capital líquido, DY sobre preço médio e preço de venda e diferença de saldos finais. O FII é simulado com a cota constante ao preço indicado e sem venda futura; o CDB usa o capital líquido após os custos informados. O ganho/prejuízo histórico não é contado novamente. A margem altera somente a meta de DY. As alíquotas do seletor são do CDB; não calculam imposto da venda de FIIs. Não há recomendação automática de investimento.
+
+### Consulta por ticker: modo local
+
+A busca automática de cotação e último rendimento via uma fonte gratuita não foi ativada. A API pública do Capital Agora forneceu a cotação de GARE11, mas não incluiu cabeçalho CORS para acesso direto via navegador, nem informou o último dividendo em reais (o percentual do informe mensal tem outra referência). As rotas completas de rendimento da brapi requerem plano Pro para tickers em geral. Não instalamos proxies, serviços pagos nem chaves de API.
+
+- Digite o ticker e consulte a B3 pelo link; preencha a cotação, o rendimento mensal e, se necessário, os dados da carteira.
+- Os dados digitados são guardados localmente por ticker, com data/hora da edição, e recuperados pelo botão Buscar salvo. A data é de edição manual, não a data de mercado. Ao trocar de ticker, os campos do ativo anterior são limpos para não misturar dados. A consulta local funciona offline.
+- O exemplo inicial GARE11 é manual, não uma cotação atual. Quantidade e preço médio de exemplo são editáveis.
+
+Referências: https://www.capitalagora.com.br/api · https://brapi.dev/docs/fiis · https://dados.cvm.gov.br/dataset/fii-doc-inf_mensal · https://www.b3.com.br/pt_br/produtos-e-servicos/negociacao/renda-variavel/fundos-de-investimento-imobiliario-fii.htm
+
+### Publicação
+
+Envie todos os arquivos extraídos para a raiz do mesmo repositório, inclusive o novo fii-data.js, e confirme o commit. O site continua no mesmo endereço. A versão 1.4 do cache offline inclui o novo módulo. As preferências armazenadas são preservadas.

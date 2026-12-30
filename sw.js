@@ -1,6 +1,6 @@
 const PREFIX='analise-financeira-'+self.registration.scope+'-';
-const CACHE=PREFIX+'v1.3.0';
-const ASSETS=['./','./index.html','./styles.css?v=1.3.0','./finance.js?v=1.3.0','./app.js?v=1.3.0','./rates.js?v=1.3.0','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png'];
+const CACHE=PREFIX+'v1.4.0';
+const ASSETS=['./','./index.html','./styles.css?v=1.4.0','./finance.js?v=1.4.0','./app.js?v=1.4.0','./rates.js?v=1.4.0','./fii-data.js?v=1.4.0','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith(PREFIX)&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
 self.addEventListener('fetch',event=>{

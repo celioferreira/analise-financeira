@@ -24,7 +24,18 @@
     const target=Math.floor(exactTarget*100+1e-9)/100;
     return {net,required,monthly,annual,effective:annual-net,target,meets:price<=target+1e-9,distance:(1-target/price)*100,projected};
   }
-  const api={parse,compare};
+  function portfolio({price,dividend,cdi,cdb,margin,cut=0,ir=17.5,average,quantity,costs=0}){
+    const r=compare({price,dividend,cdi,cdb,margin,cut,ir});
+    if(r.error)return r;
+    if(!Number.isFinite(average)||average<0.01||average>1000000)return {error:'average'};
+    if(!Number.isSafeInteger(quantity)||quantity<1||quantity>1000000000)return {error:'quantity'};
+    const acquisition=average*quantity,sale=price*quantity;
+    if(!Number.isFinite(costs)||costs<0||costs>sale)return {error:'costs'};
+    const reinvest=sale-costs, incomeFii=r.projected*12*quantity,incomeCdb=reinvest*r.net/100;
+    const finalFii=sale+incomeFii,finalCdb=reinvest+incomeCdb;
+    return {...r,acquisition,sale,gain:sale-acquisition,reinvest,incomeFii,incomeCdb,incomeDifference:incomeFii-incomeCdb,yieldAverage:r.projected*1200/average,finalFii,finalCdb,wealthDifference:finalFii-finalCdb};
+  }
+  const api={parse,compare,portfolio};
   if(typeof module!=='undefined'&&module.exports) module.exports=api;
   else root.Finance=api;
 })(globalThis);
