@@ -2,7 +2,7 @@
 (function(root){
   'use strict';
   const KEY='analise-financeira:v1:fii-manual-records';
-  const fields=['price','dividend','average','quantity','costs'];
+  const fields=['price','dividend','average','quantity','saleFees'];
   function ticker(v){return String(v||'').trim().toUpperCase();}
   function validTicker(v){return /^[A-Z0-9]{4,20}$/.test(v);}
   function read(storage){try{const v=JSON.parse(storage.getItem(KEY)||'{}');return v&&typeof v==='object'&&!Array.isArray(v)?v:{};}catch{return {};}}

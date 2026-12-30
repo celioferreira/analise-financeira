@@ -10,3 +10,22 @@
 
 /* Compra e Carteira */
 .analysis-switch{max-width:340px;margin-bottom:18px}.ticker-search{display:flex;gap:8px;align-items:center}.lookup-btn{flex-shrink:0;background:var(--green);color:white;border:0;border-radius:9px;padding:10px 12px;font-size:.8rem;font-weight:650;min-height:45px}.fii-source-row{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;color:var(--muted);font-size:.74rem;line-height:1.45;margin-top:7px}.fii-source-row a{color:var(--green);flex-shrink:0;text-underline-offset:2px}.sale-costs{margin-top:14px}.neutral{color:var(--green)}.small-heading{color:var(--muted);font-size:.78rem;font-weight:650;margin:12px 0 8px}.portfolio-comparison{margin:12px 0 18px}.disclaimer{font-weight:600;color:#4b6256}.portfolio-metrics dt{line-height:1.35}.portfolio-metrics dd{white-space:normal;text-align:right}@media(max-width:340px){.lookup-btn{padding:8px;font-size:.72rem}.fii-source-row{flex-wrap:wrap}}
+
+.sale-gain-group{display:flex;flex-direction:column;align-items:flex-end;gap:2px}.sale-gain-percent{font-size:.77rem;font-weight:600;font-variant-numeric:tabular-nums}.gain-positive{color:#17633d}.gain-negative{color:#b32626}
+
+/* Ajuda contextual: ícones pequenos, com área de toque de pelo menos 24px. */
+.field-label{display:flex;align-items:center;gap:2px;margin:0 0 7px;min-width:0}
+.field-label label{margin:0;min-width:0;line-height:1.35}
+.help-icon{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;flex-shrink:0;width:24px;height:24px;padding:0;border:0;background:transparent;color:var(--muted);font:600 .72rem/1 system-ui,sans-serif;letter-spacing:0}
+.help-icon span{display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;border:1px solid currentColor;border-radius:50%;line-height:1}
+.help-icon:hover,.help-icon:focus-visible{color:var(--green);background:#e9f3eb;border-radius:50%}
+.help-icon:focus-visible{outline:2px solid #719f89;outline-offset:1px}
+.metrics dt .help-icon,.target p .help-icon,.small-heading .help-icon{margin-left:2px}
+.margin-head .field-label{margin:0}
+.estimated-rate span{display:inline-flex;align-items:center}
+.ir-control{gap:3px}
+.rate-label{gap:1px}
+.help-dialog h2{font-size:1.18rem;line-height:1.35}
+.help-dialog p{color:var(--muted);font-size:.94rem;line-height:1.65;margin:14px 0 20px}
+.help-dialog button{width:100%;min-height:44px}
+@media(max-width:400px){.lookup-btn{padding:9px;font-size:.75rem}.ticker-search{gap:6px}.field-label{gap:0}.metrics dd{white-space:normal;text-align:right}.metrics dt{min-width:0}}

@@ -1,4 +1,4 @@
-# Análise Financeira · versão 1.4
+# Análise Financeira · versão 1.4.6
 
 Calculadora FII × CDB em português brasileiro. Aplicativo estático, sem login, sem dependências externas, servidor de processamento ou banco de dados. Os valores digitados ficam no armazenamento local do navegador, quando disponível; não são enviados a servidores nem sincronizados entre dispositivos.
 
@@ -82,7 +82,7 @@ Para atualizar, envie **todos os arquivos extraídos** à raiz do mesmo reposit�
 
 ## Atualização 1.4 — Compra e Carteira
 
-Escolha Compra para o preço-alvo pelo critério de rendimento ou Carteira para comparar a posição atual com a hipótese de vender e aplicar o capital líquido em CDB. Os campos adicionais são preço médio, quantidade, preço de venda e IR/custos estimados da operação (entrada manual, padrão zero). No modo Carteira o app mostra rendimentos anuais, ganho/prejuízo bruto na venda, capital líquido, DY sobre preço médio e preço de venda e diferença de saldos finais. O FII é simulado com a cota constante ao preço indicado e sem venda futura; o CDB usa o capital líquido após os custos informados. O ganho/prejuízo histórico não é contado novamente. A margem altera somente a meta de DY. As alíquotas do seletor são do CDB; não calculam imposto da venda de FIIs. Não há recomendação automática de investimento.
+Escolha Compra para o preço-alvo pelo critério de rendimento ou Carteira para comparar a posição atual com a hipótese de vender e aplicar o capital líquido em CDB. Os campos adicionais são preço médio, quantidade, preço de venda e custos operacionais estimados da venda (entrada manual, padrão zero; IR estimado automaticamente). No modo Carteira o app mostra rendimentos anuais, ganho/prejuízo bruto na venda, capital líquido, DY sobre preço médio e preço de venda e diferença de saldos finais. O FII é simulado com a cota constante ao preço indicado e sem venda futura; o CDB usa o capital líquido após os custos informados e o IR estimado. O ganho/prejuízo histórico não é contado novamente. A margem altera somente a meta de DY. As alíquotas do seletor são do CDB; a venda de FIIs possui cálculo separado de IR estimado a 20%. Não há recomendação automática de investimento.
 
 ### Consulta por ticker: modo local
 
@@ -97,3 +97,27 @@ Referências: https://www.capitalagora.com.br/api · https://brapi.dev/docs/fiis
 ### Publicação
 
 Envie todos os arquivos extraídos para a raiz do mesmo repositório, inclusive o novo fii-data.js, e confirme o commit. O site continua no mesmo endereço. A versão 1.4 do cache offline inclui o novo módulo. As preferências armazenadas são preservadas.
+
+## Atualização 1.4.1
+
+O campo ticker converte automaticamente letras minúsculas em maiúsculas durante a digitação e a colagem (ex.: mxrf11 → MXRF11), incluindo valores recuperados de preferências antigas. As demais funcionalidades permanecem inalteradas. Para atualizar envie os arquivos do pacote ao mesmo repositório e confirme o commit.
+
+## Atualização 1.4.2
+
+No modo Carteira, o ganho/prejuízo bruto na venda mostra simultaneamente o valor em reais e o percentual em relação ao valor de aquisição: (valor bruto de venda − valor de aquisição) / valor de aquisição × 100. Ganhos em verde, prejuízos em vermelho e zero em cor neutra. Não inclui rendimentos, impostos ou custos de venda.
+
+## Atualização 1.4.3
+
+A margem de segurança, o DY mínimo exigido e a margem efetiva ficam exclusivamente no modo Compra. Na Carteira, a margem não participa de nenhum cálculo; o resultado compara rendimentos e saldos finais sem meta adicional. A preferência de margem é preservada ao retornar a Compra. A redução projetada dos dividendos e os impostos/custos de venda permanecem disponíveis.
+
+## Atualização 1.4.4
+
+A margem de segurança volta ao modo Carteira, com DY mínimo exigido, margem efetiva e indicação de cumprimento do critério de DY. A meta é CDB líquido + margem em pontos percentuais; os valores em reais de rendimentos e patrimônio permanecem independentes da margem. Os campos passam a se chamar DY anual sobre o capital investido e DY anual sobre o valor de venda. Em Simular riscos e custos da venda, pode-se informar separadamente redução de dividendos e desvalorização futura da cota (ambos zero por padrão). A desvalorização projetada afeta somente o saldo final do FII e a diferença patrimonial; não altera ganho/prejuízo da venda atual, nem DY ou dividendos simulados. A perda projetada é um cenário, não previsão.
+
+## Atualização 1.4.5
+
+No modo Carteira, o IR estimado de venda de FII é calculado automaticamente a 20% do ganho positivo líquido dos custos operacionais dedutíveis, com preço médio informado incluindo custos de aquisição. Na ausência de ganho líquido o IR estimado é zero. O capital para reinvestir é o valor bruto da venda menos custos e IR estimado. Não há apuração mensal, compensação de prejuízos ou abatimento de IR retido na fonte; portanto o resultado é uma simulação e não o valor definitivo do DARF. Por segurança, o antigo campo que agrupava IR e custos não é reutilizado, evitando dupla contagem. Os demais dados são preservados. A alíquota configurável continua exclusiva do CDB.
+
+## Atualização 1.4.6
+
+Ícones discretos de informação ao lado dos campos e resultados dos modos Compra e Carteira. Cada ícone abre uma explicação acessível, fechável por botão ou Escape, disponível também offline. O botão Carregar salvos recupera apenas dados manuais do dispositivo. Não há consulta automática de cotações ou rendimentos de FIIs. A consulta de Selic/CDI ao Banco Central e os cálculos anteriores permanecem inalterados. A versão inclui help.js e o novo cache offline; envie todos os arquivos extraídos.
